@@ -1,0 +1,167 @@
+.jobfit {
+  scroll-margin-top: 3rem;
+}
+
+.jobfit__container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
+}
+
+.jobfit__form,
+.jobfit__output {
+  min-height: 28rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.035), transparent 48%),
+    var(--glass-bg);
+}
+
+.jobfit__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jobfit__form label {
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.jobfit__form textarea {
+  flex: 1;
+  min-height: 16rem;
+  resize: vertical;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--color-white);
+  font: 400 0.92rem 'DM Sans', sans-serif;
+}
+
+.jobfit__actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.jobfit__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.jobfit__status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.75rem;
+  color: var(--color-light);
+  font-size: 0.82rem;
+}
+
+.jobfit__status strong {
+  color: var(--color-primary);
+}
+
+.jobfit__error {
+  margin-top: 1.25rem;
+  color: #ffb0a8;
+}
+
+.jobfit__result {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.jobfit__result-title {
+  display: grid;
+  gap: 0.2rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 1rem;
+}
+
+.jobfit__result-title span,
+.jobfit__skills > span,
+.jobfit__responsibilities > span {
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.jobfit__result-title strong {
+  font-size: 1.15rem;
+}
+
+.jobfit__company {
+  color: var(--color-light);
+  font-size: 0.82rem;
+}
+
+.jobfit__skills,
+.jobfit__responsibilities {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.jobfit__skills > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.jobfit__skills > div span {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.35rem 0.62rem;
+  color: var(--color-light);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.72rem;
+}
+
+.jobfit__responsibilities ul {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.jobfit__responsibilities li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--color-light);
+  font-size: 0.82rem;
+}
+
+.jobfit__responsibilities li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+@media only screen and (max-width: 1024px) {
+  .jobfit__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .jobfit__actions {
+    flex-direction: column;
+  }
+
+  .jobfit__actions .btn {
+    width: 100%;
+  }
+}

@@ -14,10 +14,11 @@ const Nav = () => {
   const [activeNev, setActiveNav] = useState('#')
   return (
     <nav>
-      <a href="#" onClick={()=>setActiveNav('#')} className={activeNev === '#' ? 'active': ''}><AiOutlineHome/></a>
-      <a href="#about" onClick={()=>setActiveNav('#about')} className={activeNev === '#about' ? 'active': ''}><img src={user} style={{width: 20, height: 20 }} alt=""/></a>
-      <a href="#experience" onClick={()=>setActiveNav('#experience')} className={activeNev === '#experience' ? 'active':''}><BiBook/></a>
-      <a href="#services" onClick={()=>setActiveNav('#services')} className={activeNev === '#services' ? 'active':''}><RiServiceLine/></a>
+      <a href="#" onClick={()=>setActiveNav('#')} className={activeNev === '#' ? 'active': ''} aria-label="Home" title="Home"><AiOutlineHome/></a>
+      <a href="#about" onClick={()=>setActiveNav('#about')} className={activeNev === '#about' ? 'active': ''} aria-label="About" title="About"><img src={user} alt=""/></a>
+      <a href="#experience" onClick={()=>setActiveNav('#experience')} className={activeNev === '#experience' ? 'active':''} aria-label="Experience" title="Experience"><BiBook/></a>
+      <a href="#services" onClick={()=>setActiveNav('#services')} className={activeNev === '#services' ? 'active':''} aria-label="Services" title="Services"><RiServiceLine/></a>
+      <a href="#jobfit" onClick={()=>setActiveNav('#jobfit')} className={activeNev === '#jobfit' ? 'active':''} aria-label="JobFit demo"><span className="nav__jobfit">JF</span></a>
       <a href="#contact" onClick={()=>setActiveNav('#contact')} className={activeNev === '#contact' ? 'active':''}><AiOutlineMessage/></a>
     </nav>
   )

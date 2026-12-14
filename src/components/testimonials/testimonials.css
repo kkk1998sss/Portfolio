@@ -1,53 +1,65 @@
-.container.testimonials__container{
-    width: 40%;
-    padding-bottom: 4rem;
+.container.testimonials__container {
+    width: min(42rem, 70%);
+    max-width: 100%;
+    overflow: hidden;
+    contain: layout paint;
+    padding-bottom: 3.5rem;
 }
 
-.client__avatar{
-    width: 4rem;
+.client__avatar {
+    width: 4.25rem;
     aspect-ratio: 1/1;
     overflow: hidden;
+    border: 1px solid var(--color-primary-variant);
     border-radius: 50%;
-    margin: 0 auto 1rem;
-    border: 0.4rem solid var(--color-primary-variant);
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
 
-.testimonial{
-    background: var(--color-bg-variant);
+.testimonial {
+    min-height: 19rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 2.25rem;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,0.035), transparent 48%),
+        var(--glass-bg);
     text-align: center;
-    padding: 2rem;
-    border-radius: 2rem;
     user-select: none;
 }
 
-.client__review{
-    color: var(--color-light);
-    font-weight: 300;
+.client__name {
+    color: var(--color-primary);
+}
+
+.client__review {
+    width: 82%;
     display: block;
-    width: 80%;
     margin: 0.8rem auto 0;
+    color: var(--color-light);
 }
 
-.swiper-pagination-clickable .swiper-pagination-bullet{
-    background:var(--color-primary);
+.swiper-pagination-clickable .swiper-pagination-bullet {
+    background: var(--color-primary);
 }
-
-/* =============== Media Queries (Medium Devices) =================== */
 
 @media only screen and (max-width: 1024px) {
-    .container.testimonials__container{
-        width: 60%;
+    .container.testimonials__container {
+        width: 68%;
     }
 }
 
-/* =============== Media Queries (Small Devices) =================== */
-
 @media only screen and (max-width: 600px) {
-    .container.testimonials__container{
+    .container.testimonials__container {
         width: var(--container-width-sm);
     }
 
-    .client__review{
-        width: var(--container-width-sm);
+    .testimonial {
+        min-height: 22rem;
+        padding: 1.5rem;
+    }
+
+    .client__review {
+        width: 100%;
     }
 }

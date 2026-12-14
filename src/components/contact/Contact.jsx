@@ -44,11 +44,23 @@ const Contact = () => {
           </article>
         </div>
         {/* END OF CONTACT OPTIONS */}
-        <form ref={form} onSubmit={sendEmail}>
-          <input type="text" name='name' placeholder='You Full Name' required/>
-          <input type="email" name='email' placeholder='You Email' required/>
-          <textarea name="message" rows="7" placeholder='Your Message' required></textarea>
-          <button type='submit' className='btn btn-primary'>Send Message</button>
+        <form className="contact__form" ref={form} onSubmit={sendEmail}>
+          <div className="contact__field">
+            <label htmlFor="contact-name">Full name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Your full name" required />
+          </div>
+
+          <div className="contact__field">
+            <label htmlFor="contact-email">Email</label>
+            <input id="contact-email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div className="contact__field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="7" placeholder="Write your message" required></textarea>
+          </div>
+
+          <button type="submit" className="btn btn-primary">Send Message</button>
         </form>
       </div>
 

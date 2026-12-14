@@ -5,9 +5,11 @@ import About from './components/about/About'
 import Experience from './components/experience/Experience'
 import Services from './components/services/Services'
 import Portfolio from './components/portfolio/Portifolio'
+import JobFit from './components/jobfit/JobFit'
 import Testimonials from './components/testimonials/Testimonials'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
+import VoiceAssistant from './components/voice-assistant/VoiceAssistant'
 // import OUTLET_CAL from './components/testProgram/OUTLET_CAL'
 
 
@@ -20,10 +22,12 @@ const App = () =>{
             <Experience />
             <Services />
             <Portfolio />
+            <JobFit />
             <Testimonials />
             <Contact />
             {/* <OUTLET_CAL/> */}
             <Footer />
+            <VoiceAssistant />
         </>
     )
 }

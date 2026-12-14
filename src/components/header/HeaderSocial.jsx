@@ -7,7 +7,7 @@ const HeaderSocial = () => {
   return (
     <div className="header__socials">
         <a href="https://linkedin.com" target="_blank" rel="noreferrer"><BsLinkedin/></a>
-        <a href="https://github.com" target="_blank" rel="noreferrer"><BsGithub/></a>
+        <a href="https://github.com/kkk1998sss" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><BsGithub/></a>
         <a href="https://facebook.com" target="_blank" rel="noreferrer"><BsFacebook/></a>
     </div>
   )

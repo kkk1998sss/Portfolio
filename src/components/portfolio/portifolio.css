@@ -1,121 +1,449 @@
-.portfolio__container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  padding: 1rem;
-}
-
-.portfolio__item {
-  background: var(--color-bg-variant);
-  padding: 1.3rem;
-  border-radius: 2rem;
-  border: 1px solid transparent;
-  transition: var(--transition);
-  transform-origin: center;
-}
-
-.portfolio__item:hover {
-  border-color: var(--color-primary-variant);
-  background: transparent;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
-
-.portfolio__item-image {
-  border-radius: 1.5rem;
+.portfolio-cinema {
+  min-height: 100svh;
   overflow: hidden;
-  height: 200px;
 }
 
-.portfolio__item-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+.portfolio-cinema__shell {
+  width: min(1180px, 82%);
 }
 
-.portfolio__item:hover .portfolio__item-image img {
-  transform: scale(1.05);
-}
-
-.portfolio__item h3 {
-  margin: 1.2rem 0 0.5rem;
-  font-size: 1.2rem;
-  color: var(--color-primary);
-}
-
-.portfolio__item-description {
-  color: var(--color-light);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-
-.portfolio__item-tech {
+.portfolio-cinema__toolbar {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
-.tech-tag {
-  background: var(--color-primary);
-  color: var(--color-bg);
-  padding: 0.3rem 0.8rem;
-  border-radius: 1rem;
-  font-size: 0.8rem;
-}
-
-.portfolio__item-cta {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.add-project-btn {
-  display: block;
-  margin: 3rem auto 0;
-  padding: 1rem 2rem;
-  background: var(--color-primary);
-  color: var(--color-bg);
-  border-radius: 0.5rem;
+.portfolio-cinema__toolbar button {
+  min-height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--color-light);
   cursor: pointer;
-  font-size: 1rem;
-  border: none;
-  transition: all 0.3s ease;
+  font: 600 0.72rem 'DM Sans', sans-serif;
+  transition: var(--transition);
 }
 
-.add-project-btn:hover {
-  background: var(--color-white);
-  color: var(--color-bg);
+.portfolio-cinema__toolbar button:hover,
+.portfolio-cinema__toolbar button:focus-visible,
+.portfolio-cinema__toolbar button.is-active {
+  border-color: var(--color-primary);
+  color: #07110f;
+  background: var(--color-primary);
   transform: translateY(-2px);
 }
 
-/* Media Queries (Medium Devices) */
+.portfolio-cinema__stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  height: min(58svh, 540px);
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.portfolio-cinema__glow {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(101, 214, 201, 0.16), transparent 68%);
+  filter: blur(28px);
+  animation: cinemaGlow 4s ease-in-out infinite;
+}
+
+.portfolio-cinema__screen {
+  position: relative;
+  width: 82%;
+  height: 86%;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.8rem;
+  background: #0d1015;
+  box-shadow: 0 44px 110px rgba(0, 0, 0, 0.58);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(20px);
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-cinema__screen::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,0.12), transparent 18%, transparent 82%, rgba(101,214,201,0.08));
+  pointer-events: none;
+}
+
+.portfolio-cinema__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: saturate(0.82) contrast(1.08);
+  transition: opacity 240ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-cinema__stage:hover .portfolio-cinema__screen img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.06);
+}
+
+.portfolio-cinema__scanline {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: -10%;
+  background: linear-gradient(90deg, transparent, rgba(101,214,201,0.5), transparent);
+  animation: cinemaScan 5s linear infinite;
+  pointer-events: none;
+}
+
+.portfolio-cinema__overlay {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: linear-gradient(to top, rgba(5, 7, 10, 0.96), rgba(5, 7, 10, 0.72) 68%, transparent);
+  transform: translateY(10%);
+  opacity: 0.82;
+  transition: var(--transition);
+}
+
+.portfolio-cinema__screen:hover .portfolio-cinema__overlay,
+.portfolio-cinema__screen:focus-within .portfolio-cinema__overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio-cinema__overlay > span {
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.portfolio-cinema__overlay h3 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.portfolio-cinema__overlay p {
+  max-width: 42rem;
+  color: var(--color-light);
+  font-size: clamp(0.78rem, 1.2vw, 0.92rem);
+}
+
+.portfolio-cinema__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.portfolio-cinema__details span {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  color: var(--color-light);
+  background: rgba(8, 9, 12, 0.52);
+  font-size: 0.62rem;
+}
+
+.portfolio-cinema__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.portfolio-cinema__actions .btn {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+}
+
+.portfolio-cinema__arrow {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: rgba(8, 9, 12, 0.84);
+  backdrop-filter: blur(12px);
+  color: var(--color-white);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: var(--transition);
+}
+
+.portfolio-cinema__arrow:hover,
+.portfolio-cinema__arrow:focus-visible {
+  border-color: var(--color-primary);
+  color: #07110f;
+  background: var(--color-primary);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.portfolio-cinema__arrow--left { left: 0; }
+.portfolio-cinema__arrow--right { right: 0; }
+
+.portfolio-cinema__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12rem, 16rem);
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.35rem 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.portfolio-cinema__rail button {
+  min-height: 5.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  gap: 0.25rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.55rem;
+  padding: 0.85rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--color-light);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.portfolio-cinema__rail button span {
+  grid-row: 1 / 3;
+  color: var(--color-primary);
+  font-size: 0.65rem;
+}
+
+.portfolio-cinema__rail button strong {
+  overflow: hidden;
+  color: var(--color-white);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portfolio-cinema__rail button small {
+  color: var(--color-light);
+  font-size: 0.62rem;
+}
+
+.portfolio-cinema__rail button:hover,
+.portfolio-cinema__rail button:focus-visible,
+.portfolio-cinema__rail button.is-active {
+  border-color: var(--color-primary-variant);
+  background: rgba(101, 214, 201, 0.09);
+  transform: translateY(-4px);
+}
+
+.portfolio-preview {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.portfolio-preview__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(3, 4, 6, 0.82);
+  backdrop-filter: blur(18px);
+  cursor: pointer;
+}
+
+.portfolio-preview__window {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 94vw);
+  height: min(760px, 88svh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  background: #090b10;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.72);
+  animation: previewIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-preview__bar {
+  min-height: 3.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0 0.25rem 0.75rem;
+}
+
+.portfolio-preview__bar div {
+  min-width: 0;
+  display: grid;
+}
+
+.portfolio-preview__bar span {
+  font-weight: 700;
+}
+
+.portfolio-preview__bar small {
+  max-width: 50vw;
+  overflow: hidden;
+  color: var(--color-light);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portfolio-preview__bar button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.portfolio-preview__window iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.portfolio-preview__window > .btn {
+  justify-self: end;
+  min-height: 2.75rem;
+}
+
+.portfolio__status {
+  color: var(--color-light);
+  text-align: center;
+}
+
+@keyframes cinemaGlow {
+  50% { transform: scale(1.08); opacity: 0.7; }
+}
+
+@keyframes cinemaScan {
+  to { top: 110%; }
+}
+
+@keyframes previewIn {
+  from { opacity: 0; transform: scale(0.94) rotateX(4deg); }
+  to { opacity: 1; transform: scale(1) rotateX(0); }
+}
+
 @media only screen and (max-width: 1024px) {
-  .portfolio__container {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
+  .portfolio-cinema__shell {
+    width: var(--container-width-md);
+  }
+
+  .portfolio-cinema__stage {
+    height: 470px;
+  }
+
+  .portfolio-cinema__screen {
+    width: 88%;
   }
 }
 
-/* Media Queries (Small Devices) */
 @media only screen and (max-width: 600px) {
-  .portfolio__container {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  .portfolio-cinema {
+    min-height: auto;
   }
-  
-  .portfolio__item-tech {
-    justify-content: center;
+
+  .portfolio-cinema__shell {
+    width: var(--container-width-sm);
   }
-  
-  .portfolio__item-cta {
-    flex-direction: column;
-    align-items: center;
+
+  .portfolio-cinema__toolbar {
+    justify-content: flex-start;
+    overflow-x: auto;
   }
-  
-  .portfolio__item-cta a {
+
+  .portfolio-cinema__toolbar button {
+    flex: none;
+  }
+
+  .portfolio-cinema__stage {
+    height: 420px;
+  }
+
+  .portfolio-cinema__screen {
     width: 100%;
-    text-align: center;
+    height: 84%;
+  }
+
+  .portfolio-cinema__overlay {
+    min-height: 55%;
+  }
+
+  .portfolio-cinema__overlay p {
+    max-height: 3.6rem;
+    overflow: hidden;
+  }
+
+  .portfolio-cinema__details {
+    display: none;
+  }
+
+  .portfolio-cinema__actions {
+    flex-wrap: wrap;
+  }
+
+  .portfolio-cinema__arrow {
+    top: auto;
+    bottom: 0.15rem;
+  }
+
+  .portfolio-cinema__arrow--left { left: calc(50% - 4rem); }
+  .portfolio-cinema__arrow--right { right: calc(50% - 4rem); }
+
+  .portfolio-cinema__rail {
+    grid-auto-columns: minmax(11.5rem, 76vw);
+  }
+
+  .portfolio-preview {
+    padding: 0.5rem;
+  }
+
+  .portfolio-preview__window {
+    width: 100%;
+    height: 92svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-cinema__glow,
+  .portfolio-cinema__scanline,
+  .portfolio-cinema__screen,
+  .portfolio-cinema__overlay,
+  .portfolio-cinema__rail button,
+  .portfolio-cinema__arrow {
+    animation: none !important;
+    transition: none !important;
   }
 }

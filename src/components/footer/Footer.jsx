@@ -3,6 +3,7 @@ import './footer.css'
 import {FaFacebook} from 'react-icons/fa'
 import {FiInstagram} from 'react-icons/fi'
 import {IoLogoTwitter} from 'react-icons/io'
+import {FaGithub} from 'react-icons/fa'
 import LOGO from '../../assets/k.png'
 
 
@@ -22,6 +23,7 @@ const Footer = () => {
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div className="footer__socials">
+        <a href="https://github.com/kkk1998sss" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><FaGithub/></a>
         <a href="https://facebook.com"><FaFacebook/></a>
         <a href="https://instagram.com"><FiInstagram/></a>
         <a href="https://twitter.com"><IoLogoTwitter/></a>
