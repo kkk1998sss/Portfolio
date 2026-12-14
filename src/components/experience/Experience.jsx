@@ -4,8 +4,6 @@ import { motion } from 'framer-motion'
 import {
   SiAngular,
   SiBootstrap,
-  SiCss3,
-  SiDocker,
   SiExpress,
   SiFastapi,
   SiHtml5,
