@@ -14,7 +14,7 @@ const Nav = () => {
   const [activeNev, setActiveNav] = useState('#')
   return (
     <nav>
-      <a href="#" onClick={()=>setActiveNav('#')} className={activeNev === '#' ? 'active': ''} aria-label="Home" title="Home"><AiOutlineHome/></a>
+      <button type="button" onClick={()=>{setActiveNav('#'); window.scrollTo({top: 0, behavior: 'smooth'})}} className={activeNev === '#' ? 'active': ''} aria-label="Home" title="Home"><AiOutlineHome/></button>
       <a href="#about" onClick={()=>setActiveNav('#about')} className={activeNev === '#about' ? 'active': ''} aria-label="About" title="About"><img src={user} alt=""/></a>
       <a href="#experience" onClick={()=>setActiveNav('#experience')} className={activeNev === '#experience' ? 'active':''} aria-label="Experience" title="Experience"><BiBook/></a>
       <a href="#services" onClick={()=>setActiveNav('#services')} className={activeNev === '#services' ? 'active':''} aria-label="Services" title="Services"><RiServiceLine/></a>
